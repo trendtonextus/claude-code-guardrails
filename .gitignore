@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+persona-evals/config.yaml
+persona-evals/data/
+persona-evals/.claude/

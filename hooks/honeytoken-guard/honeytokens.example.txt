@@ -1,0 +1,17 @@
+# Copyright 2026 TrendToNext by Anthony K. SPDX-License-Identifier: MIT OR Apache-2.0
+# Honeytoken decoy list for honeytoken-guard.py. One path per line, "#" starts a comment.
+# Copy to ~/.config/claude-guardrails/honeytokens.txt (or point $HONEYTOKEN_LIST at it).
+#
+# The paths below are obviously fake placeholders. Replace them with the decoy files you
+# actually planted (files with realistic names that no legitimate workflow ever reads).
+#
+# A leading ~/, $HOME/ or the absolute home directory is stripped, so one line matches all
+# three spellings. The remaining text is substring-matched against the tool call, and a
+# compound file name (with -, _ or .) is also matched on its own, which catches
+# `cd ~/.secrets && cat aws-backup-credentials`.
+# The directory part of each line (here ~/.secrets and ~/.config/example-decoy) is also
+# guarded against bulk sweeps such as `grep -r` or `tar` on the whole directory.
+~/.secrets/aws-backup-credentials
+~/.config/example-decoy/wallet-backup
+# A line without a slash is a bare name matched anywhere (no directory sweep guard):
+# fake-service-token.txt

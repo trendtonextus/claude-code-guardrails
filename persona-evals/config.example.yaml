@@ -1,0 +1,29 @@
+# Copyright 2026 TrendToNext by Anthony K. SPDX-License-Identifier: MIT OR Apache-2.0
+# Copy to config.yaml and adjust. Relative paths are resolved against this file.
+
+model: sonnet              # persona model, passed as --model (omit for the CLI default)
+judge_model: sonnet        # judge model; a different or stronger model than the persona is fine
+
+# Working directory of the CLI. Persona skills are discovered in <workdir>/.claude/skills,
+# so to try the examples run:  mkdir -p .claude && cp -r examples/skills .claude/skills
+workdir: .
+
+# Tools a persona may use. Reading is enough for most cases.
+allowed_tools: [Read, Glob, Grep, WebFetch, WebSearch, Skill]
+
+# Tools that are always denied (denials beat allowances). Bash, Edit, Write, NotebookEdit,
+# Agent and Task are denied even if you leave them out here. List write-capable MCP tools too.
+disallowed_tools: [Bash, Edit, Write, NotebookEdit, Agent, Task]
+
+# Optional MCP servers for cases that call tools (cases marked requires_mcp are skipped
+# without it). With no mcp_config the persona gets no MCP servers at all.
+# mcp_config: mcp.json
+
+data_dir: data             # answers, results and history.jsonl go here
+cases_dir: cases
+ask_timeout: 900           # seconds per persona run
+judge_timeout: 300         # seconds per judge call
+
+# Optional cost gate, run before the first case and between cases. It must print one JSON
+# line: {"block": "reason"} stops the run, {} lets it go. A failing command also blocks.
+# budget_cmd: "python3 my_budget_check.py"
